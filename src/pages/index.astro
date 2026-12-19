@@ -12,6 +12,16 @@ const signs = [
   'They do fine in one chapter and fail the next, and nobody can tell you why.',
 ];
 
+// "The system behind it": what a parent can expect, with a screenshot per tile.
+// Screenshots go in public/images/system/ (DEMO student, made-up data only).
+// A tile's image only shows once "img" is set, so there are no empty frames.
+const system = [
+  { t: 'A little work, every day', d: 'About five questions after every class, uploaded in the HTT app. Small enough to finish, so the habit forms.', img: '', alt: 'A student’s Home screen with today’s homework and tasks' },
+  { t: 'Every mistake has a name', d: 'Concept gap, method error, calculation slip or carelessness. Each needs a different fix, so we fix the cause, not just the answer.', img: '', alt: 'Corrected homework with error types tagged' },
+  { t: 'Redo until it’s right', d: 'A question that went wrong comes back. Your child doesn’t move on until they can do it.', img: '', alt: 'A redo request and the resubmission' },
+  { t: 'Every week, reviewed by me', d: 'Every class, homework and redo is recorded. I go through each child’s record with their teacher every week, and we change the plan when the evidence says so.', img: '', alt: 'Test scores across several weeks' },
+];
+
 const steps = [
   { t: 'I diagnose.', d: 'A one-hour evaluation with me finds where the foundation broke, and why.' },
   { t: 'I plan.', d: 'I write a plan for your child’s teacher: where to start, what to rebuild first.' },
@@ -36,8 +46,9 @@ const promises = [
     <div class="wrap hero-grid">
       <div>
         <p class="eyebrow">1:1 Tuition · Maths · Grades 4–12 · All syllabi · India &amp; GCC</p>
-        <h1>Somewhere, a step got missed. Every chapter since has been built on top of it.</h1>
-        <p class="lead">{site.positioning}</p>
+        <h1>I don’t just teach. I make sure your child actually learns.</h1>
+        <p class="lead">Your child doesn’t need more classes. They need consistent effort, every day, and someone watching whether it’s working.</p>
+        <p class="positioning">{site.positioning}</p>
         <div class="btn-row">
           <a href="/enquire" class="btn btn-primary">Book an evaluation</a>
           <a href={whatsappLink()} class="btn btn-ghost" target="_blank" rel="noopener">Message on WhatsApp</a>
@@ -61,18 +72,37 @@ const promises = [
     </div>
   </section>
 
-  <!-- 3. Why a class can't fix this -->
+  <!-- 2b. The system behind it -->
   <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">The system behind it</p>
+      <h2>Consistency you can see, not just promises.</h2>
+      <p class="intro">Every piece of your child’s work goes through the HTT app. Here’s what that looks like.</p>
+      <div class="grid grid-2 system">
+        {system.map((x) => (
+          <div class={`card sys ${x.img ? 'has-img' : ''}`}>
+            {x.img && <img src={x.img} alt={x.alt} loading="lazy" />}
+            <div><h3>{x.t}</h3><p class="muted">{x.d}</p></div>
+          </div>
+        ))}
+      </div>
+      <p><a href="/how-it-works" class="arrow">See the whole system →</a></p>
+    </div>
+  </section>
+
+  <!-- 3. Why a class can't fix this -->
+  <section class="section alt">
     <div class="wrap narrow">
       <p class="eyebrow">Why a class can’t fix this</p>
-      <h2>The problem your child has in Grade 9 usually started in Grade 6.</h2>
+      <h2>Somewhere, a step got missed. Every chapter since has been built on top of it.</h2>
+      <p>The problem your child has in Grade 9 usually started in Grade 6.</p>
       <p>A student who never really understood fractions will struggle with ratios, then algebraic fractions, then trigonometry. Each new chapter looks like a new failure. It’s the same one.</p>
       <p>A class moves at the pace of the syllabus. It can’t go back three years for one student. 1:1 can. Not to reteach everything, but to find the exact step that broke, repair it, and come forward again.</p>
     </div>
   </section>
 
   <!-- 4. How it works (short) -->
-  <section class="section alt">
+  <section class="section">
     <div class="wrap">
       <p class="eyebrow">How it works</p>
       <h2>Diagnose. Plan. Rebuild. Keep watching.</h2>
@@ -86,7 +116,7 @@ const promises = [
   </section>
 
   <!-- 5. What you can count on -->
-  <section class="section">
+  <section class="section alt">
     <div class="wrap">
       <p class="eyebrow">What you can count on</p>
       <h2>Five things I promise every parent.</h2>
@@ -99,7 +129,7 @@ const promises = [
   </section>
 
   <!-- 6. Who teaches your child -->
-  <section class="section alt">
+  <section class="section">
     <div class="wrap narrow">
       <p class="eyebrow">Who teaches your child</p>
       <h2>Teachers I have chosen and trained myself.</h2>
@@ -109,7 +139,7 @@ const promises = [
   </section>
 
   <!-- 7. Fees (no amounts shown, by design) -->
-  <section class="section">
+  <section class="section alt">
     <div class="wrap narrow">
       <p class="eyebrow">Fees</p>
       <h2>It starts with an evaluation.</h2>
@@ -150,6 +180,16 @@ const promises = [
   .steps .num { display: block; font-family: var(--serif); font-size: 1.6rem; color: var(--warm); font-weight: 700; margin-bottom: 6px; }
   .arrow { font-weight: 700; text-decoration: none; }
   .promises h3 { color: var(--accent); }
+  .positioning { color: var(--ink-soft); font-style: italic; max-width: 560px; }
+  .intro { max-width: 640px; }
+  .system { margin: 10px 0 20px; }
+  .sys h3 { color: var(--accent); }
+  .sys img { width: 100%; max-width: 220px; aspect-ratio: 9/17; object-fit: cover; object-position: top;
+    border-radius: 16px; border: 6px solid var(--ink); display: block; margin: 0 auto 14px; }
+  @media (min-width: 700px) {
+    .sys.has-img { display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: start; }
+    .sys.has-img img { margin: 0; }
+  }
   .cta { background: var(--accent); color: #fff; }
   .cta .lead { color: #d7e6e5; margin-left: auto; margin-right: auto; }
   .cta .btn-primary { background: #fff; color: var(--accent); border-color: #fff; }
