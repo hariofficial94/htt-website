@@ -1,0 +1,17 @@
+---
+// A screenshot of the HTT system in a phone-shaped frame.
+// Until the image exists, a labelled placeholder is shown.
+// Screenshots must use a DEMO student with made-up data, never a real student.
+interface Props { src?: string; alt: string }
+const { src, alt } = Astro.props;
+---
+<figure class="shot">
+  {src ? <img src={src} alt={alt} loading="lazy" /> : <div class="shot-ph"><span>Screenshot: {alt}</span></div>}
+</figure>
+<style>
+  .shot { margin: 0; max-width: 300px; width: 100%; justify-self: center; border-radius: 28px; padding: 10px;
+    background: var(--ink); box-shadow: 0 14px 34px rgba(27,42,58,.18); }
+  .shot img, .shot-ph { border-radius: 20px; width: 100%; aspect-ratio: 9/17; object-fit: cover; object-position: top; }
+  .shot-ph { background: linear-gradient(170deg, #e7efed, #f3ebdd); display: grid; place-items: center;
+    text-align: center; padding: 20px; color: var(--ink-soft); font-size: .85rem; }
+</style>

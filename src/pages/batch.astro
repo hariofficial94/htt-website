@@ -1,0 +1,92 @@
+---
+// Batch tuition: unlisted promotional page (not in the menu, hidden from search engines).
+// Content carried over from the old haritheteacher.com, with its inconsistent figures removed.
+import Base from '../layouts/Base.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import { site, whatsappLink } from '../data/site';
+
+const problems = [
+  { t: 'Good months and bad months, with no explanation', d: 'Marks go up before exams and down after. The effort is real, but without a steady structure underneath it, results stay unpredictable.' },
+  { t: 'You find out too late', d: 'By the time an exam reveals a problem, weeks have passed. Your first signal shouldn’t be a mark sheet. It should come from someone watching closely every week.' },
+  { t: 'Harder isn’t smarter', d: 'Students repeat the same mistakes because nobody names them. A concept gap, a method error and a careless slip each need a different fix.' },
+];
+const approach = [
+  { t: 'A weekly rhythm that doesn’t break', d: 'Classes Monday to Thursday with a short worksheet every day, and a mixed worksheet and weekly assessment every Friday.' },
+  { t: 'Every student tracked individually', d: 'Performance, effort and error patterns are reviewed per student, not averaged across the batch.' },
+  { t: 'Feedback that names the problem', d: 'Concept, method, calculation or carelessness. Each has a different fix, and the feedback says which.' },
+  { t: 'Parents who are genuinely informed', d: 'A clear, specific update every week: the trend, what your child is working on, and what to focus on next.' },
+];
+const weeks = [
+  { w: 'Week 1', t: 'Baseline', d: 'The evaluation shows exactly where your child stands. Your first weekly report arrives on Day 7.' },
+  { w: 'Week 4', t: 'Rhythm', d: 'Daily practice is routine. Errors are categorised and named, not just marked wrong.' },
+  { w: 'Week 8', t: 'Confidence', d: 'Your child starts attempting problems they used to avoid. Careless errors are dropping.' },
+  { w: 'Week 12', t: 'Results', d: 'Weekly scores are consistently higher, and your child has a structured way of solving problems.' },
+];
+---
+<Base
+  title="Batch tuition, Grades 8–10 | Hari The Teacher"
+  description="Small online batches for Grade 8–10 Maths and Science, CBSE and ICSE. Daily practice, a weekly assessment and a weekly parent report."
+  noindex
+>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Batch tuition · Maths &amp; Science · Grades 8–10 · CBSE &amp; ICSE · Online</p>
+      <h1>Your child doesn’t need more effort. They need consistency.</h1>
+      <p class="lead">{site.positioning}</p>
+      <p class="lead">In a batch, I do that through a structure that keeps every student sharp, every single week.</p>
+      <div class="btn-row">
+        <a href="#enquire" class="btn btn-primary">Enquire about a seat</a>
+        <a href={whatsappLink()} class="btn btn-ghost" target="_blank" rel="noopener">Message on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <h2>Why most tuition doesn’t produce lasting results</h2>
+      <div class="grid grid-3">{problems.map((p) => <div class="card"><h3>{p.t}</h3><p class="muted">{p.d}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Teaching with structure, not just content</h2>
+      <div class="grid grid-2">{approach.map((p) => <div class="card"><h3>{p.t}</h3><p class="muted">{p.d}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <h2>What changes in 12 weeks</h2>
+      <div class="grid weeks">{weeks.map((w) => <div class="card"><p class="wk">{w.w}</p><h3>{w.t}</h3><p class="muted">{w.d}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>How the batch runs</h2>
+      <ul class="facts">
+        <li><strong>Grades:</strong> 8, 9 and 10, CBSE and ICSE</li>
+        <li><strong>Subjects:</strong> Maths and Science</li>
+        <li><strong>Classes:</strong> Monday to Thursday, one fixed evening slot per grade, online</li>
+        <li><strong>Friday:</strong> weekly worksheet and assessment</li>
+        <li><strong>Batches:</strong> small by design, so every student can be tracked individually</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section alt" id="enquire">
+    <div class="wrap">
+      <h2>Enquire about a seat</h2>
+      <p class="lead">Every student starts with an evaluation, so we know exactly where they stand before the first class. Our admission counsellor will take you through the details.</p>
+      <EnquiryForm product="Batch" grades={[8, 9, 10]} boards={['CBSE', 'ICSE', 'Other / not sure']} />
+    </div>
+  </section>
+</Base>
+<style>
+  .hero { padding: 64px 0 56px; }
+  .hero .lead + .lead { margin-top: -6px; }
+  @media (min-width: 900px) { .weeks { grid-template-columns: repeat(4, 1fr); } }
+  .wk { color: var(--warm); font-weight: 700; margin-bottom: 4px; }
+  .facts { padding-left: 1.2em; display: grid; gap: 8px; max-width: 760px; }
+</style>

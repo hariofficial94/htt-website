@@ -1,0 +1,97 @@
+---
+// How it works: the 1:1 cycle, each step paired with a screenshot of the HTT system.
+// To add a screenshot, put the image in public/images/system/ and set its "img" below.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Shot from '../components/Shot.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const steps = [
+  {
+    t: 'It starts with an evaluation',
+    d: [
+      'Your child spends an hour with me. I watch how they think, not just what they get right: where they hesitate, which steps they skip, what they’ve memorised without understanding.',
+      'By the end I know where the foundation broke and why. Then I sit down with you online and walk you through it.',
+    ],
+    shot: 'the evaluation brief for a student',
+    img: '',
+  },
+  {
+    t: 'A little work, every day',
+    d: [
+      'After each class your child gets about five questions, set from that day’s lesson. Small enough to finish, so the habit forms.',
+      'They upload their work in the HTT app, where the teacher corrects it.',
+    ],
+    shot: 'a student’s Home screen with today’s homework',
+    img: '',
+  },
+  {
+    t: 'Every mistake has a name',
+    d: [
+      'A wrong answer isn’t just marked wrong. It’s tagged as a concept gap, a method error, a calculation slip, or carelessness.',
+      'Each one needs a different fix. Naming it is how we fix the cause, not just the answer.',
+    ],
+    shot: 'corrected homework with error types tagged',
+    img: '',
+  },
+  {
+    t: 'Redo until it’s right',
+    d: [
+      'Mistakes come back for a redo. Your child doesn’t move on from a question they got wrong until they can do it.',
+    ],
+    shot: 'a redo request and the resubmission',
+    img: '',
+  },
+  {
+    t: 'I review every student, every week',
+    d: [
+      'Every class, every homework and every redo is recorded. Each week I go through your child’s record with their teacher: effort, accuracy, what’s holding, what isn’t.',
+      'If the plan isn’t working, we change it now, not at the end of term.',
+    ],
+    shot: 'a student’s weekly record in the admin view',
+    img: '',
+  },
+  {
+    t: 'Levelling up',
+    d: [
+      'Short tests check that what we rebuilt is holding. As each gap closes, the work gets harder, until your child is working at grade level and beyond.',
+    ],
+    shot: 'test scores across several weeks',
+    img: '',
+  },
+];
+---
+<Base
+  title="How 1:1 Maths tuition works | Hari The Teacher"
+  description="How Hari The Teacher's 1:1 Maths tuition works: an evaluation with Hari, daily practice, every mistake named, redo until right, and a weekly review of every student."
+>
+  <PageHero
+    eyebrow="How it works"
+    title="Find the step that broke. Repair it. Come forward again."
+    lead="Up to two hours of class a week, on purpose. The goal is a student who can work alone, not one who needs a teacher beside them. Here’s what happens around those hours."
+  />
+
+  {steps.map((s, i) => (
+    <section class={`section ${i % 2 ? 'alt' : ''}`}>
+      <div class={`wrap row ${i % 2 ? 'flip' : ''}`}>
+        <div>
+          <p class="step-no">Step {i + 1}</p>
+          <h2>{s.t}</h2>
+          {s.d.map((p) => <p>{p}</p>)}
+        </div>
+        <Shot src={s.img || undefined} alt={s.shot} />
+      </div>
+    </section>
+  ))}
+
+  <CtaBand />
+</Base>
+<style>
+  .row { display: grid; gap: 36px; align-items: center; }
+  @media (min-width: 860px) {
+    .row { grid-template-columns: 1.4fr 1fr; }
+    .row.flip > div:first-child { order: 2; }
+  }
+  .row > div { max-width: 620px; }
+  .step-no { color: var(--warm); font-weight: 700; margin-bottom: 6px; }
+</style>

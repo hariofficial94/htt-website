@@ -1,0 +1,46 @@
+---
+// FAQ. Each entry is a question and its answer; add or edit entries in the list below.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const faqs = [
+  { q: 'Do you teach my child yourself?', a: 'I run every evaluation and design every plan, and I review every student’s progress each week. The classes are taught by a teacher I have selected and trained myself.' },
+  { q: 'Which grades and syllabi do you cover?', a: 'Maths for Grades 4 to 12, for any syllabus: CBSE, ICSE, state boards, IGCSE, IB and Gulf school curricula.' },
+  { q: 'Is 1:1 tuition only for Maths?', a: 'Yes. 1:1 tuition is Maths only.' },
+  { q: 'How are classes held?', a: 'Online, one teacher and your child, one hour at a time. Your child has fixed weekly class times and the same video link every time.' },
+  { q: 'What times are classes?', a: 'Classes run from the morning into the evening, India time. We fix times around your child’s school day and your time zone.' },
+  { q: 'We live in the Gulf. Can my child join?', a: 'Yes. Many of our students are in the UAE and other GCC countries. Classes are fixed in your local time.' },
+  { q: 'How many hours a week?', a: 'Up to two hours of class a week, deliberately. Most of the progress happens in the short daily practice between classes. The goal is a student who can work alone, not one who depends on a teacher.' },
+  { q: 'What does my child need?', a: 'A laptop or tablet with a camera for classes, and a phone to photograph and upload their written work each day.' },
+  { q: 'How will I know how my child is doing?', a: 'You get regular updates: what’s improving, what isn’t yet, and what we’re changing because of it. Every class, homework and redo is recorded, so the updates come from evidence, not impressions.' },
+  { q: 'How much are classes?', a: 'Fees depend on what the evaluation finds. Our admission counsellor will take you through the details on a call after you enquire.' },
+  { q: 'Is the evaluation free?', a: 'No. It is a full one-hour session with me, followed by a conversation with you about what I found. If your child joins, it is adjusted against your first payment.' },
+];
+---
+<Base
+  title="FAQ | 1:1 Maths Tuition | Hari The Teacher"
+  description="Answers to common questions about Hari The Teacher's online 1:1 Maths tuition: grades, syllabi, timings, Gulf students, the evaluation and fees."
+>
+  <PageHero eyebrow="FAQ" title="Questions parents ask us." lead="Can’t find your question? Message us on WhatsApp." />
+  <section class="section">
+    <div class="wrap faq">
+      {faqs.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+<style>
+  .faq { max-width: 800px; }
+  details { border-bottom: 1px solid var(--line); padding: 4px 0; }
+  summary { cursor: pointer; font-weight: 700; font-size: 1.08rem; padding: 16px 32px 16px 0; list-style: none; position: relative; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; position: absolute; right: 4px; top: 12px; font-size: 1.5rem; color: var(--accent); }
+  details[open] summary::after { content: '−'; }
+  details p { color: var(--ink-soft); margin: 0 0 18px; }
+</style>

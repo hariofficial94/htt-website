@@ -1,0 +1,63 @@
+---
+// About Hari: story, beliefs and the mission behind HTT. Draft copy for Hari to edit.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../data/site';
+
+const beliefs = [
+  { t: 'Every student can improve.', d: 'What most of them are missing isn’t intelligence. It’s someone who catches the problem early and names it precisely.' },
+  { t: 'The cause matters more than the mark.', d: 'A low score tells you something went wrong. It doesn’t tell you what. Finding out is the real work.' },
+  { t: 'Parents deserve the truth.', d: 'Not reassurance. What’s improving, what isn’t yet, and what we’re doing about it.' },
+];
+---
+<Base
+  title="About Hari | Hari The Teacher"
+  description="Hari has taught Maths and Science for 14 years in India and the GCC. HTT exists to find out why learning isn't working for a specific student, and fix it."
+>
+  <PageHero eyebrow="About Hari" title="14 years. One observation.">
+    <p class="lead">The students who succeed long-term aren’t always the most talented. They’re the ones whose problems were found early and fixed properly.</p>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap about-grid">
+      <div class="story">
+        <p class="big">{site.positioning}</p>
+        <p>I’ve taught Maths and Science for 14 years, to students in India and across the Gulf. I never stopped teaching. But over those years I came to see that teaching is more than delivering classes.</p>
+        <p>Two students can sit in the same class, hear the same explanation and get the same question wrong for completely different reasons. One never understood the concept. One learnt the method wrong. One rushes. One has quietly stopped trying. Explaining the chapter again helps none of them.</p>
+        <p>So that’s where I spend my time now: finding out why learning isn’t working for a specific student, and building a plan to fix it.</p>
+      </div>
+      <!-- TODO: replace with a real photo of Hari (public/images/hari.jpg) -->
+      <div class="photo-ph" role="img" aria-label="Photo of Hari (coming soon)"><span>Photo of Hari</span></div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <h2>What I believe</h2>
+      <div class="grid grid-3">
+        {beliefs.map((b) => <div class="card"><h3>{b.t}</h3><p class="muted">{b.d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <h2>Why I train teachers</h2>
+      <p>One teacher can only sit with so many students. The diagnosis is the part that needs me most, so I do every evaluation and design every plan myself.</p>
+      <p>The classes are taught by Maths graduates who chose teaching as their career. We meet every week to talk through what each student is teaching us, and we get better as teachers because of it. HTT isn’t one person. It’s a community of teachers working towards the same goal, and the credit is shared by all of us.</p>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+<style>
+  .about-grid { display: grid; gap: 36px; align-items: start; }
+  @media (min-width: 900px) { .about-grid { grid-template-columns: 1.4fr 1fr; } }
+  .story { max-width: 680px; }
+  .big { font-family: var(--serif); font-size: 1.35rem; line-height: 1.4; color: var(--accent); }
+  .photo-ph { aspect-ratio: 4/5; border-radius: 22px; background: linear-gradient(160deg, #dfe9e6, #efe5d3);
+    display: grid; place-items: center; color: var(--ink-soft); font-size: .95rem; border: 1px dashed #c9c0ae; }
+  @media (max-width: 899px) { .photo-ph { aspect-ratio: 4/3; } }
+  .narrow > * { max-width: 760px; }
+</style>
