@@ -1,20 +1,23 @@
 ---
-// Enquiry form. For now it opens WhatsApp with the details filled in.
-// A later step sends it straight into the HTT CRM instead (WhatsApp stays as the fallback).
+// Enquiry form.
+// If site.intakeUrl is set, the form is sent to the "HTT Website Intake" Apps Script,
+// which adds the enquiry to the HTT CRM and emails Hari and Kavya.
+// If intakeUrl is blank, or sending fails, the form opens WhatsApp with the details filled in.
 import { site } from '../data/site';
 interface Props {
   product: '1:1' | 'Batch';
   grades: number[];
-  boards: string[];
+  boards: string[]; // must use the CRM's values: CBSE, ICSE, Kerala State, IB, IGCSE, Other
 }
 const { product, grades, boards } = Astro.props;
 const countries = ['India', 'UAE', 'Saudi Arabia', 'Qatar', 'Oman', 'Kuwait', 'Bahrain', 'Other'];
 ---
-<form class="enquiry card" data-product={product} data-wa={site.whatsapp}>
+<form class="enquiry card" data-product={product} data-wa={site.whatsapp} data-intake={site.intakeUrl} novalidate>
   <div class="two">
-    <label>Parent’s name<input id="eq-name" name="name" required autocomplete="name" /></label>
-    <label>Phone (with country code)<input id="eq-phone" name="phone" type="tel" required autocomplete="tel" placeholder="+91 …" /></label>
+    <label>Parent’s name<input id="eq-name" name="parent" required autocomplete="name" /></label>
+    <label>Child’s name<input id="eq-child" name="child" required autocomplete="off" /></label>
   </div>
+  <label>Phone / WhatsApp (with country code)<input id="eq-phone" name="phone" type="tel" required autocomplete="tel" placeholder="+91 …" /></label>
   <div class="three">
     <label>Country
       <select id="eq-country" name="country" required>
@@ -25,41 +28,91 @@ const countries = ['India', 'UAE', 'Saudi Arabia', 'Qatar', 'Oman', 'Kuwait', 'B
     <label>Child’s grade
       <select id="eq-grade" name="grade" required>
         <option value="">Select</option>
-        {grades.map((g) => <option value={`Grade ${g}`}>Grade {g}</option>)}
+        {grades.map((g) => <option value={String(g)}>Grade {g}</option>)}
       </select>
     </label>
     <label>Syllabus
       <select id="eq-board" name="board" required>
         <option value="">Select</option>
-        {boards.map((b) => <option>{b}</option>)}
+        {boards.map((b) => <option value={b}>{b === 'Other' ? 'Other / not sure' : b}</option>)}
       </select>
     </label>
   </div>
   <label>What’s worrying you? <span class="opt">(optional)</span><textarea id="eq-concern" name="concern" rows="4"></textarea></label>
+  <!-- Spam trap: hidden from people, bots fill it in -->
+  <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+  <p class="err" role="alert" hidden></p>
   <button type="submit" class="btn btn-primary">Send my enquiry</button>
-  <p class="note">This opens WhatsApp with your details filled in. Just press send.</p>
+  <p class="note">{site.intakeUrl ? 'Our admission counsellor will call you within 24 hours.' : 'This opens WhatsApp with your details filled in. Just press send.'}</p>
 </form>
+<div class="thanks card" hidden>
+  <h3>Thank you. We’ve got your enquiry.</h3>
+  <p>Our admission counsellor will call you within 24 hours to book the evaluation.</p>
+</div>
 <script>
-  // Build a WhatsApp message from the form and open it
+  const started = Date.now();
+
+  // Open WhatsApp with the enquiry written out (used when the intake isn't set up or fails)
+  function openWhatsApp(form: HTMLFormElement, d: FormData) {
+    const lines = [
+      `New ${form.dataset.product} enquiry`,
+      `Parent: ${d.get('parent')}`,
+      `Child: ${d.get('child')}`,
+      `Phone: ${d.get('phone')}`,
+      `Country: ${d.get('country')}`,
+      `Grade ${d.get('grade')}, ${d.get('board')}`,
+    ];
+    const concern = String(d.get('concern') || '').trim();
+    if (concern) lines.push(`Concern: ${concern}`);
+    window.location.href = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(lines.join('\n'))}`;
+  }
+
   document.querySelectorAll<HTMLFormElement>('form.enquiry').forEach((form) => {
-    form.addEventListener('submit', (e) => {
+    const err = form.querySelector<HTMLElement>('.err')!;
+    const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      err.hidden = true;
+      // Check required fields ourselves so the message is clear on every phone
+      const missing = [...form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[required]')]
+        .filter((el) => !el.value.trim());
+      if (missing.length) {
+        err.textContent = 'Please fill in all the fields above (only “What’s worrying you?” is optional).';
+        err.hidden = false;
+        missing[0].focus();
+        return;
+      }
       const d = new FormData(form);
-      const lines = [
-        `New ${form.dataset.product} enquiry`,
-        `Parent: ${d.get('name')}`,
-        `Phone: ${d.get('phone')}`,
-        `Country: ${d.get('country')}`,
-        `${d.get('grade')}, ${d.get('board')}`,
-      ];
-      const concern = String(d.get('concern') || '').trim();
-      if (concern) lines.push(`Concern: ${concern}`);
-      window.location.href = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(lines.join('\n'))}`;
+      const url = form.dataset.intake;
+      if (!url) return openWhatsApp(form, d);
+
+      const body = new URLSearchParams();
+      d.forEach((v, k) => body.append(k, String(v)));
+      body.append('product', form.dataset.product || '');
+      body.append('page', location.pathname);
+      body.append('elapsed', String(Date.now() - started));
+
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+      try {
+        const res = await fetch(url, { method: 'POST', body });
+        const out = await res.json();
+        if (!out.ok) throw new Error(out.error || 'failed');
+        form.hidden = true;
+        (form.nextElementSibling as HTMLElement).hidden = false;
+      } catch {
+        // Never lose an enquiry: fall back to WhatsApp
+        openWhatsApp(form, d);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Send my enquiry';
+      }
     });
   });
 </script>
 <style>
-  .enquiry { display: grid; gap: 16px; max-width: 760px; }
+  .enquiry, .thanks { display: grid; gap: 16px; max-width: 760px; }
   .enquiry label { display: grid; gap: 6px; font-weight: 600; font-size: .95rem; }
   .enquiry input, .enquiry select, .enquiry textarea {
     font: inherit; font-weight: 400; font-size: 16px; padding: 12px 14px; border: 1px solid #cfc7b6;
@@ -68,6 +121,11 @@ const countries = ['India', 'UAE', 'Saudi Arabia', 'Qatar', 'Oman', 'Kuwait', 'B
   .two, .three { display: grid; gap: 16px; }
   @media (min-width: 640px) { .two { grid-template-columns: 1fr 1fr; } .three { grid-template-columns: 1fr 1fr 1fr; } }
   .opt { font-weight: 400; color: var(--ink-soft); }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .err { color: #a3261b; font-weight: 600; margin: 0; }
   .enquiry button { justify-self: start; cursor: pointer; }
+  .enquiry button:disabled { opacity: .7; cursor: wait; }
   .note { font-size: .85rem; color: var(--ink-soft); margin: 0; }
+  .thanks h3 { color: var(--accent); margin: 0; }
+  .thanks p { margin: 0; }
 </style>

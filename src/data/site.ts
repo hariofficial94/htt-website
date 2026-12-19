@@ -6,6 +6,9 @@ export const site = {
   // WhatsApp number in international format, digits only (same as the old site)
   whatsapp: '918848389981',
   whatsappMessage: 'Hi Hari, I would like to know more about 1:1 Maths tuition for my child.',
+  // Web app URL of the "HTT Website Intake" Apps Script (apps-script/intake).
+  // While blank, the enquiry form opens WhatsApp instead.
+  intakeUrl: '',
   positioning:
     "I teach Maths and Science. But mostly, what I do is figure out why learning isn't working for a specific student — and fix that.",
 };
