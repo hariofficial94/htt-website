@@ -7,7 +7,7 @@ import { nav } from '../data/site';
     <a href="/" class="logo">Hari <span>The Teacher</span></a>
     <nav aria-label="Main">
       {nav.map((item) => <a href={item.href}>{item.label}</a>)}
-      <a href="/enquire" class="btn btn-primary nav-cta">Book an evaluation</a>
+      <a href="/enquire" class="btn btn-primary nav-cta"><span class="long">Book an evaluation</span><span class="short">Book evaluation</span></a>
     </nav>
   </div>
 </header>
@@ -20,9 +20,17 @@ import { nav } from '../data/site';
   nav { display: flex; align-items: center; gap: 22px; }
   nav a { color: var(--ink); text-decoration: none; font-size: .95rem; font-weight: 600; }
   nav a:hover { color: var(--accent); }
-  .nav-cta { color: #fff !important; padding: 10px 18px; font-size: .9rem; }
+  .nav-cta { color: #fff !important; padding: 10px 18px; font-size: .9rem; white-space: nowrap; }
+  .nav-cta .short { display: none; }
   /* On phones keep only the logo and the button; the menu links move to the footer */
   @media (max-width: 760px) {
     nav a:not(.nav-cta) { display: none; }
+  }
+  /* Small phones: shorter button label and a smaller logo so both fit on one line */
+  @media (max-width: 420px) {
+    .logo { font-size: 1.08rem; }
+    .nav-cta { padding: 9px 14px; font-size: .85rem; }
+    .nav-cta .long { display: none; }
+    .nav-cta .short { display: inline; }
   }
 </style>
