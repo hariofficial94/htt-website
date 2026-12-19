@@ -73,13 +73,14 @@ const steps = [
 
   {steps.map((s, i) => (
     <section class={`section ${i % 2 ? 'alt' : ''}`}>
-      <div class={`wrap row ${i % 2 ? 'flip' : ''}`}>
+      <!-- A step's screenshot frame only shows once its image is set (no empty frames on the live site) -->
+      <div class={`wrap row ${s.img ? 'has-shot' : ''} ${i % 2 ? 'flip' : ''}`}>
         <div>
           <p class="step-no">Step {i + 1}</p>
           <h2>{s.t}</h2>
           {s.d.map((p) => <p>{p}</p>)}
         </div>
-        <Shot src={s.img || undefined} alt={s.shot} />
+        {s.img && <Shot src={s.img} alt={s.shot} />}
       </div>
     </section>
   ))}
@@ -89,8 +90,8 @@ const steps = [
 <style>
   .row { display: grid; gap: 36px; align-items: center; }
   @media (min-width: 860px) {
-    .row { grid-template-columns: 1.4fr 1fr; }
-    .row.flip > div:first-child { order: 2; }
+    .row.has-shot { grid-template-columns: 1.4fr 1fr; }
+    .row.has-shot.flip > div:first-child { order: 2; }
   }
   .row > div { max-width: 620px; }
   .step-no { color: var(--warm); font-weight: 700; margin-bottom: 6px; }
