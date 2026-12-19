@@ -1,0 +1,27 @@
+---
+// Closing call-to-action band used at the bottom of inner pages.
+import { whatsappLink } from '../data/site';
+interface Props { title?: string; text?: string }
+const {
+  title = 'It starts with one hour.',
+  text = 'Before your child has a single class, I spend an hour with them myself. Afterwards, I sit down with you online and walk you through what I found and what I recommend, whether or not you go ahead.',
+} = Astro.props;
+---
+<section class="section cta-band">
+  <div class="wrap">
+    <h2>{title}</h2>
+    <p class="lead">{text}</p>
+    <div class="btn-row">
+      <a href="/enquire" class="btn btn-light">Book an evaluation</a>
+      <a href={whatsappLink()} class="btn btn-outline-light" target="_blank" rel="noopener">Message on WhatsApp</a>
+    </div>
+  </div>
+</section>
+<style>
+  .cta-band { background: var(--accent); color: #fff; text-align: center; }
+  .cta-band .lead { color: #d7e6e5; margin: 0 auto; }
+  .cta-band .btn-row { justify-content: center; }
+  .btn-light { background: #fff; color: var(--accent); border-color: #fff; }
+  .btn-outline-light { color: #fff; border-color: #fff; }
+  .btn-outline-light:hover { background: #fff; color: var(--accent); }
+</style>

@@ -1,0 +1,73 @@
+---
+// Enquiry form. For now it opens WhatsApp with the details filled in.
+// A later step sends it straight into the HTT CRM instead (WhatsApp stays as the fallback).
+import { site } from '../data/site';
+interface Props {
+  product: '1:1' | 'Batch';
+  grades: number[];
+  boards: string[];
+}
+const { product, grades, boards } = Astro.props;
+const countries = ['India', 'UAE', 'Saudi Arabia', 'Qatar', 'Oman', 'Kuwait', 'Bahrain', 'Other'];
+---
+<form class="enquiry card" data-product={product} data-wa={site.whatsapp}>
+  <div class="two">
+    <label>Parent’s name<input id="eq-name" name="name" required autocomplete="name" /></label>
+    <label>Phone (with country code)<input id="eq-phone" name="phone" type="tel" required autocomplete="tel" placeholder="+91 …" /></label>
+  </div>
+  <div class="three">
+    <label>Country
+      <select id="eq-country" name="country" required>
+        <option value="">Select</option>
+        {countries.map((c) => <option>{c}</option>)}
+      </select>
+    </label>
+    <label>Child’s grade
+      <select id="eq-grade" name="grade" required>
+        <option value="">Select</option>
+        {grades.map((g) => <option value={`Grade ${g}`}>Grade {g}</option>)}
+      </select>
+    </label>
+    <label>Syllabus
+      <select id="eq-board" name="board" required>
+        <option value="">Select</option>
+        {boards.map((b) => <option>{b}</option>)}
+      </select>
+    </label>
+  </div>
+  <label>What’s worrying you? <span class="opt">(optional)</span><textarea id="eq-concern" name="concern" rows="4"></textarea></label>
+  <button type="submit" class="btn btn-primary">Send my enquiry</button>
+  <p class="note">This opens WhatsApp with your details filled in. Just press send.</p>
+</form>
+<script>
+  // Build a WhatsApp message from the form and open it
+  document.querySelectorAll<HTMLFormElement>('form.enquiry').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const d = new FormData(form);
+      const lines = [
+        `New ${form.dataset.product} enquiry`,
+        `Parent: ${d.get('name')}`,
+        `Phone: ${d.get('phone')}`,
+        `Country: ${d.get('country')}`,
+        `${d.get('grade')}, ${d.get('board')}`,
+      ];
+      const concern = String(d.get('concern') || '').trim();
+      if (concern) lines.push(`Concern: ${concern}`);
+      window.location.href = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(lines.join('\n'))}`;
+    });
+  });
+</script>
+<style>
+  .enquiry { display: grid; gap: 16px; max-width: 760px; }
+  .enquiry label { display: grid; gap: 6px; font-weight: 600; font-size: .95rem; }
+  .enquiry input, .enquiry select, .enquiry textarea {
+    font: inherit; font-weight: 400; font-size: 16px; padding: 12px 14px; border: 1px solid #cfc7b6;
+    border-radius: 10px; background: #fff; color: var(--ink); width: 100%; min-height: 48px; }
+  .enquiry :focus-visible { outline: 3px solid rgba(15,82,87,.35); outline-offset: 1px; }
+  .two, .three { display: grid; gap: 16px; }
+  @media (min-width: 640px) { .two { grid-template-columns: 1fr 1fr; } .three { grid-template-columns: 1fr 1fr 1fr; } }
+  .opt { font-weight: 400; color: var(--ink-soft); }
+  .enquiry button { justify-self: start; cursor: pointer; }
+  .note { font-size: .85rem; color: var(--ink-soft); margin: 0; }
+</style>

@@ -1,0 +1,42 @@
+---
+// Book an evaluation: the four steps and the enquiry form.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import { whatsappLink } from '../data/site';
+
+const steps = [
+  { t: 'You enquire.', d: 'Fill in the form or message us on WhatsApp. Our admission counsellor calls you within 24 hours.' },
+  { t: 'We book the evaluation.', d: 'A one-hour online session with me, at a time that suits you.' },
+  { t: 'I talk you through what I found.', d: 'Where the foundation broke, why, and what I recommend.' },
+  { t: 'You decide.', d: 'If you go ahead, we match your child with a teacher and fix weekly class times.' },
+];
+---
+<Base
+  title="Book an evaluation | Hari The Teacher"
+  description="Book a one-hour evaluation with Hari. Find out where your child's Maths foundation broke and what it will take to rebuild it."
+>
+  <PageHero eyebrow="Book an evaluation" title="It starts with one hour." lead="Before your child has a single class, I spend an hour with them myself." />
+  <section class="section">
+    <div class="wrap enq">
+      <ol class="flow">
+        {steps.map((s) => <li><strong>{s.t}</strong> {s.d}</li>)}
+      </ol>
+      <div>
+        <EnquiryForm
+          product="1:1"
+          grades={[4, 5, 6, 7, 8, 9, 10, 11, 12]}
+          boards={['CBSE', 'ICSE', 'State board', 'IGCSE', 'IB', 'Other / not sure']}
+        />
+        <p class="alt-contact">Prefer to talk first? <a href={whatsappLink()} target="_blank" rel="noopener">Message us on WhatsApp</a>.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .enq { display: grid; gap: 36px; align-items: start; }
+  @media (min-width: 960px) { .enq { grid-template-columns: 1fr 1.6fr; } }
+  .flow { padding-left: 1.3em; margin: 0; display: grid; gap: 14px; }
+  .flow li::marker { color: var(--warm); font-weight: 700; }
+  .alt-contact { margin-top: 16px; color: var(--ink-soft); }
+</style>

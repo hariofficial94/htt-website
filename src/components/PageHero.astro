@@ -1,0 +1,17 @@
+---
+// Top banner for inner pages: small label, title and an intro line.
+interface Props { eyebrow: string; title: string; lead?: string }
+const { eyebrow, title, lead } = Astro.props;
+---
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">{eyebrow}</p>
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+    <slot />
+  </div>
+</section>
+<style>
+  .page-hero { padding: 64px 0 40px; border-bottom: 1px solid var(--line); }
+  .page-hero h1 { max-width: 820px; }
+</style>
