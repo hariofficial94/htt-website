@@ -1,0 +1,36 @@
+---
+// Site footer: positioning line, menu links, social links.
+import { nav, site, social, whatsappLink } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap cols">
+    <div>
+      <p class="f-logo">Hari The Teacher</p>
+      <p class="f-line">{site.positioning}</p>
+    </div>
+    <div>
+      <p class="f-head">Pages</p>
+      {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+      <a href="/enquire">Book an evaluation</a>
+    </div>
+    <div>
+      <p class="f-head">Talk to us</p>
+      <a href={whatsappLink()} target="_blank" rel="noopener">WhatsApp</a>
+      {social.youtube && <a href={social.youtube} target="_blank" rel="noopener">YouTube</a>}
+      {social.instagram && <a href={social.instagram} target="_blank" rel="noopener">Instagram</a>}
+    </div>
+  </div>
+  <div class="wrap legal">© {year} Hari The Teacher · Online 1:1 Maths tuition · India &amp; GCC</div>
+</footer>
+<style>
+  .site-footer { background: var(--ink); color: #cfd8e0; padding: 56px 0 28px; margin-top: 0; }
+  .cols { display: grid; gap: 28px; }
+  @media (min-width: 760px) { .cols { grid-template-columns: 2fr 1fr 1fr; } }
+  .f-logo { font-family: var(--serif); font-size: 1.3rem; color: #fff; font-weight: 700; margin-bottom: 8px; }
+  .f-line { font-size: .95rem; max-width: 420px; }
+  .f-head { color: #fff; font-weight: 700; font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; }
+  .site-footer a { display: block; color: #cfd8e0; text-decoration: none; margin-bottom: 6px; font-size: .95rem; }
+  .site-footer a:hover { color: #fff; }
+  .legal { border-top: 1px solid #33475a; margin-top: 36px; padding-top: 18px; font-size: .8rem; color: #8fa0b0; }
+</style>

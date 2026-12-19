@@ -1,0 +1,56 @@
+---
+// "Watch me teach" strip. YouTube players load only when tapped (keeps the page fast).
+import { videos, social } from '../data/site';
+---
+{videos.length > 0 && (
+  <section class="section alt" id="videos">
+    <div class="wrap">
+      <p class="eyebrow">Watch me teach</p>
+      <h2>See how I find the real problem</h2>
+      <div class="grid grid-3 vids">
+        {videos.map((v) =>
+          v.type === 'youtube' ? (
+            <button class="vid" data-yt={v.id} aria-label={`Play: ${v.title}`}>
+              <img src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt="" loading="lazy" />
+              <span class="play" aria-hidden="true">▶</span>
+              <span class="vt">{v.title}</span>
+            </button>
+          ) : (
+            <a class="vid" href={v.url} target="_blank" rel="noopener">
+              <img src={v.thumb} alt="" loading="lazy" />
+              <span class="play" aria-hidden="true">▶</span>
+              <span class="vt">{v.title}</span>
+            </a>
+          )
+        )}
+      </div>
+      <p class="more">
+        {social.youtube && <a href={social.youtube} target="_blank" rel="noopener">More on YouTube</a>}
+        {social.instagram && <a href={social.instagram} target="_blank" rel="noopener">More on Instagram</a>}
+      </p>
+    </div>
+  </section>
+)}
+<script>
+  // Swap a YouTube thumbnail for the real player when it is tapped
+  document.querySelectorAll<HTMLButtonElement>('button.vid[data-yt]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.yt;
+      const frame = document.createElement('iframe');
+      frame.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1`;
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture';
+      frame.allowFullscreen = true;
+      frame.className = 'vframe';
+      btn.replaceWith(frame);
+    });
+  });
+</script>
+<style is:global>
+  .vids .vid, .vids .vframe { position: relative; aspect-ratio: 16/9; width: 100%; border: 0; padding: 0;
+    border-radius: var(--radius); overflow: hidden; background: #000; cursor: pointer; display: block; }
+  .vids .vid img { width: 100%; height: 100%; object-fit: cover; opacity: .85; }
+  .vids .play { position: absolute; inset: 0; display: grid; place-items: center; font-size: 2.4rem; color: #fff; }
+  .vids .vt { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 14px; color: #fff; font-size: .9rem;
+    text-align: left; background: linear-gradient(transparent, rgba(0,0,0,.75)); }
+  #videos .more a { margin-right: 18px; font-weight: 600; }
+</style>

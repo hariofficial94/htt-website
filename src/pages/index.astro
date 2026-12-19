@@ -1,0 +1,159 @@
+---
+// Home page: the full 1:1 Maths tuition pitch. Copy comes from the approved site plan.
+import Base from '../layouts/Base.astro';
+import VideoStrip from '../components/VideoStrip.astro';
+import { site, whatsappLink } from '../data/site';
+
+const signs = [
+  'They sit with the textbook for an hour and can’t start the first question.',
+  'They follow when the teacher solves it, and freeze when they try it alone.',
+  'Their marks have been sliding for a year or more, and extra classes haven’t changed that.',
+  'They’ve stopped trying, because trying hasn’t worked.',
+  'They do fine in one chapter and fail the next, and nobody can tell you why.',
+];
+
+const steps = [
+  { t: 'I diagnose.', d: 'A one-hour evaluation with me finds where the foundation broke, and why.' },
+  { t: 'I plan.', d: 'I write a plan for your child’s teacher: where to start, what to rebuild first.' },
+  { t: 'Your child’s teacher rebuilds,', d: 'one hour at a time, online.' },
+  { t: 'I keep watching,', d: 'and change the plan when the evidence says so.' },
+];
+
+const promises = [
+  { t: 'Consistent effort tracking', d: 'Every homework, every redo, every class is recorded. We know whether your child is putting in the work, not just what they scored.' },
+  { t: 'Monitored by me, personally', d: 'I review every student’s progress myself, every week, not just the teacher’s opinion of it.' },
+  { t: 'Regular updates', d: 'You hear what’s improving, what isn’t yet, and what we’re doing about it.' },
+  { t: 'Course correction', d: 'When something isn’t working, we change it in weeks, not at the end of term.' },
+  { t: 'Levelling up', d: 'As each gap closes, the work gets harder, until your child is working at grade level and beyond.' },
+];
+---
+<Base
+  title="Hari The Teacher | 1:1 Maths Tuition, Grades 4–12 | India & GCC"
+  description="Online 1:1 Maths tuition for Grades 4–12, all syllabi. Hari finds where your child's foundation broke; a teacher he has trained rebuilds it. Starts with a one-hour evaluation."
+>
+  <!-- 1. Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">1:1 Tuition · Maths · Grades 4–12 · All syllabi · India &amp; GCC</p>
+        <h1>Somewhere, a step got missed. Every chapter since has been built on top of it.</h1>
+        <p class="lead">{site.positioning}</p>
+        <div class="btn-row">
+          <a href="/enquire" class="btn btn-primary">Book an evaluation</a>
+          <a href={whatsappLink()} class="btn btn-ghost" target="_blank" rel="noopener">Message on WhatsApp</a>
+        </div>
+      </div>
+      <!-- TODO: replace with a real photo of Hari teaching (public/images/hari-teaching.jpg) -->
+      <div class="photo-ph" role="img" aria-label="Photo of Hari teaching (coming soon)">
+        <span>Photo of Hari teaching</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Is this your child? -->
+  <section class="section alt">
+    <div class="wrap">
+      <p class="eyebrow">Is this your child?</p>
+      <h2>This is for your child if…</h2>
+      <ul class="signs">
+        {signs.map((s) => <li>{s}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3. Why a class can't fix this -->
+  <section class="section">
+    <div class="wrap narrow">
+      <p class="eyebrow">Why a class can’t fix this</p>
+      <h2>The problem your child has in Grade 9 usually started in Grade 6.</h2>
+      <p>A student who never really understood fractions will struggle with ratios, then algebraic fractions, then trigonometry. Each new chapter looks like a new failure. It’s the same one.</p>
+      <p>A class moves at the pace of the syllabus. It can’t go back three years for one student. 1:1 can. Not to reteach everything, but to find the exact step that broke, repair it, and come forward again.</p>
+    </div>
+  </section>
+
+  <!-- 4. How it works (short) -->
+  <section class="section alt">
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h2>Diagnose. Plan. Rebuild. Keep watching.</h2>
+      <ol class="steps grid grid-2">
+        {steps.map((s, i) => (
+          <li class="card"><span class="num">{String(i + 1).padStart(2, '0')}</span><strong>{s.t}</strong> {s.d}</li>
+        ))}
+      </ol>
+      <p><a href="/how-it-works" class="arrow">See how it works →</a></p>
+    </div>
+  </section>
+
+  <!-- 5. What you can count on -->
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">What you can count on</p>
+      <h2>Five things I promise every parent.</h2>
+      <div class="grid grid-3 promises">
+        {promises.map((p) => (
+          <div class="card"><h3>{p.t}</h3><p class="muted">{p.d}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Who teaches your child -->
+  <section class="section alt">
+    <div class="wrap narrow">
+      <p class="eyebrow">Who teaches your child</p>
+      <h2>Teachers I have chosen and trained myself.</h2>
+      <p>I run every evaluation and design every plan. The classes are taught by teachers I’ve selected and trained myself.</p>
+      <p>They’re Maths graduates who chose teaching as their career, not something to fill spare hours. We meet every week to discuss what each student is teaching us, share it with each other, and get better as teachers because of it. It’s a community of teachers working towards one goal, and the credit for what your child achieves is shared by all of us.</p>
+    </div>
+  </section>
+
+  <!-- 7. Fees (no amounts shown, by design) -->
+  <section class="section">
+    <div class="wrap narrow">
+      <p class="eyebrow">Fees</p>
+      <h2>It starts with an evaluation.</h2>
+      <p>Every child starts with a one-hour evaluation with me. If your child joins, it’s adjusted against your first payment. For fees, our admission counsellor will take you through the details on a call.</p>
+    </div>
+  </section>
+
+  <!-- 8. Watch me teach (shows only once videos are added in src/data/site.ts) -->
+  <VideoStrip />
+
+  <!-- 9. Call to action -->
+  <section class="section cta">
+    <div class="wrap narrow center">
+      <h2>It starts with one hour.</h2>
+      <p class="lead">Before your child has a single class, I spend an hour with them myself. Afterwards, I sit down with you online and walk you through what I found and what I recommend, whether or not you go ahead.</p>
+      <div class="btn-row center">
+        <a href="/enquire" class="btn btn-primary">Book an evaluation</a>
+        <a href={whatsappLink()} class="btn btn-ghost" target="_blank" rel="noopener">Message on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding: 64px 0 72px; }
+  .hero-grid { display: grid; gap: 36px; align-items: center; }
+  @media (min-width: 900px) { .hero-grid { grid-template-columns: 1.3fr 1fr; } }
+  @media (max-width: 899px) { .photo-ph { aspect-ratio: 4/3; } }
+  .photo-ph { aspect-ratio: 4/5; border-radius: 22px; background: linear-gradient(160deg, #dfe9e6, #efe5d3);
+    display: grid; place-items: center; color: var(--ink-soft); font-size: .95rem; border: 1px dashed #c9c0ae; }
+  /* keep text sections aligned with the rest of the page, but limit line length */
+  .narrow > * { max-width: 760px; }
+  .narrow.center > * { margin-left: auto; margin-right: auto; }
+  .signs { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 12px; }
+  .signs li { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--warm);
+    border-radius: 10px; padding: 14px 18px; }
+  .steps { list-style: none; padding: 0; margin: 10px 0 20px; }
+  .steps .num { display: block; font-family: var(--serif); font-size: 1.6rem; color: var(--warm); font-weight: 700; margin-bottom: 6px; }
+  .arrow { font-weight: 700; text-decoration: none; }
+  .promises h3 { color: var(--accent); }
+  .cta { background: var(--accent); color: #fff; }
+  .cta .lead { color: #d7e6e5; margin-left: auto; margin-right: auto; }
+  .cta .btn-primary { background: #fff; color: var(--accent); border-color: #fff; }
+  .cta .btn-ghost { color: #fff; border-color: #fff; }
+  .cta .btn-ghost:hover { background: #fff; color: var(--accent); }
+  .center { text-align: center; justify-content: center; }
+</style>
